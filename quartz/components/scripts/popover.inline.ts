@@ -8,7 +8,8 @@ async function mouseEnterHandler(
   { clientX, clientY }: { clientX: number; clientY: number },
 ) {
   const link = this
-  if (link.dataset.noPopover === "true") {
+  // в правой колонке (Оглавление, Обратные ссылки) предпросмотр отключён
+  if (link.dataset.noPopover === "true" || link.closest(".sidebar.right")) {
     return
   }
 
