@@ -1,0 +1,112 @@
+@use "../../styles/variables.scss" as *;
+
+.top-nav {
+  position: relative;
+  z-index: 50;
+  margin: 0 0 1rem 0;
+
+  @media all and ($mobile) {
+    display: none;
+  }
+
+  & .top-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  & .top-nav-item {
+    position: relative;
+  }
+
+  & .top-nav-trigger {
+    font-family: var(--headerFont);
+    font-size: 1rem;
+    font-weight: $semiBoldWeight;
+    color: var(--secondary);
+    background: transparent;
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  & .top-nav-item:hover > .top-nav-trigger,
+  & .top-nav-item:focus-within > .top-nav-trigger {
+    border-color: var(--secondary);
+    color: var(--tertiary);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--secondary) 35%, transparent);
+  }
+
+  & .top-nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.4rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      visibility 0.15s ease;
+  }
+
+  & .top-nav-item:hover > .top-nav-dropdown,
+  & .top-nav-item:focus-within > .top-nav-dropdown {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  & .top-nav-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1rem 1.5rem;
+    width: max-content;
+    min-width: 380px;
+    max-width: min(760px, 90vw);
+    padding: 1rem 1.2rem;
+    background: var(--light);
+    border: 1px solid var(--lightgray);
+    border-radius: 8px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  & .top-nav-col {
+    & ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    & a {
+      display: block;
+      color: var(--darkgray);
+      line-height: 1.7;
+      background: none;
+
+      &:hover {
+        color: var(--tertiary);
+      }
+    }
+
+    & a.top-nav-section {
+      font-family: var(--headerFont);
+      font-weight: $semiBoldWeight;
+      color: var(--secondary);
+      margin-bottom: 0.3rem;
+    }
+  }
+}
+
+:root[saved-theme="dark"] .top-nav .top-nav-panel {
+  border-color: rgba(0, 240, 255, 0.45);
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+}
