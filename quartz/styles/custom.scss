@@ -1,3 +1,105 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+// ===== Cyberpunk · Neon Night =====
+// Откат: вернуть файл к виду коммита 5077a41 (только @use и комментарий).
+
+::selection {
+  background: rgba(255, 43, 214, 0.45);
+  color: #fff;
+}
+
+:root[saved-theme="dark"] {
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff2bd6;
+  --glow-cyan: 0 0 6px rgba(0, 240, 255, 0.55), 0 0 18px rgba(0, 240, 255, 0.25);
+  --glow-magenta: 0 0 6px rgba(255, 43, 214, 0.55), 0 0 18px rgba(255, 43, 214, 0.25);
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(255, 43, 214, 0.1), transparent 50%),
+      radial-gradient(ellipse at 85% 100%, rgba(0, 240, 255, 0.1), transparent 50%),
+      linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.12) 0,
+      rgba(0, 0, 0, 0.12) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    opacity: 0.35;
+  }
+
+  h1 {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+    letter-spacing: 0.02em;
+  }
+
+  h2 {
+    color: var(--neon-cyan);
+  }
+
+  h3,
+  h4 {
+    color: var(--neon-magenta);
+  }
+
+  a:hover {
+    text-shadow: var(--glow-magenta);
+  }
+
+  blockquote {
+    border-left: 3px solid var(--neon-magenta);
+    box-shadow: -6px 0 14px -8px rgba(255, 43, 214, 0.6);
+  }
+
+  pre {
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.12);
+  }
+
+  .popover > .popover-inner {
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .graph > .graph-outer {
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.15);
+  }
+
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
+  }
+}
+
+@keyframes neon-glitch {
+  0% {
+    text-shadow: 2px 0 var(--neon-magenta), -2px 0 var(--neon-cyan);
+  }
+  50% {
+    text-shadow: -2px 0 var(--neon-magenta), 2px 0 var(--neon-cyan);
+  }
+  100% {
+    text-shadow: var(--glow-cyan);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[saved-theme="dark"] .page-title a:hover {
+    animation: neon-glitch 0.4s steps(2, end) 1;
+  }
+}
