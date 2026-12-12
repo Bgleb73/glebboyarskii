@@ -47,11 +47,8 @@ export const defaultContentPageLayout: PageLayout = {
     }),
     catalog(),
   ],
-  right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
+  // Граф убран (чтобы вернуть — добавить Component.Graph() первым элементом)
+  right: [Component.DesktopOnly(Component.TableOfContents()), Component.Backlinks()],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
