@@ -1,9 +1,19 @@
 @use "../../styles/variables.scss" as *;
 
 .top-nav {
-  position: relative;
-  z-index: 50;
-  margin: 0 0 1rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 3rem;
+  background: color-mix(in srgb, var(--light) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--lightgray);
 
   @media all and ($mobile) {
     display: none;
@@ -14,41 +24,42 @@
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
   }
 
   & .top-nav-item {
     position: relative;
   }
 
-  & .top-nav-trigger {
+  & a.top-nav-link {
+    display: block;
     font-family: var(--headerFont);
-    font-size: 1rem;
     font-weight: $semiBoldWeight;
+    font-size: 0.95rem;
     color: var(--secondary);
-    background: transparent;
-    border: 1px solid var(--lightgray);
+    padding: 0.5rem 0.8rem;
     border-radius: 6px;
-    padding: 0.45rem 0.9rem;
-    cursor: pointer;
+    white-space: nowrap;
+    background: none;
     transition:
-      border-color 0.2s ease,
       color 0.2s ease,
-      box-shadow 0.2s ease;
+      background 0.2s ease;
   }
 
-  & .top-nav-item:hover > .top-nav-trigger,
-  & .top-nav-item:focus-within > .top-nav-trigger {
-    border-color: var(--secondary);
+  & .top-nav-item:hover > a.top-nav-link,
+  & .top-nav-item:focus-within > a.top-nav-link {
     color: var(--tertiary);
-    box-shadow: 0 0 10px color-mix(in srgb, var(--secondary) 35%, transparent);
+    background: var(--highlight);
   }
 
   & .top-nav-dropdown {
     position: absolute;
     top: 100%;
     left: 0;
-    padding-top: 0.4rem;
+    padding-top: 0.3rem;
+    width: 380px;
+    max-width: 90vw;
     visibility: hidden;
     opacity: 0;
     transform: translateY(-4px);
@@ -58,6 +69,11 @@
       visibility 0.15s ease;
   }
 
+  & .top-nav-item:nth-last-child(-n + 2) .top-nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
   & .top-nav-item:hover > .top-nav-dropdown,
   & .top-nav-item:focus-within > .top-nav-dropdown {
     visibility: visible;
@@ -65,48 +81,94 @@
     transform: translateY(0);
   }
 
-  & .top-nav-panel {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 1rem 1.5rem;
-    width: max-content;
-    min-width: 380px;
-    max-width: min(760px, 90vw);
-    padding: 1rem 1.2rem;
+  & .top-nav-box {
     background: var(--light);
     border: 1px solid var(--lightgray);
     border-radius: 8px;
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    padding: 0.5rem;
   }
 
-  & .top-nav-col {
-    & ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+  & .top-nav-panel {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    & li.extra {
+      display: none;
     }
 
     & a {
       display: block;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
       color: var(--darkgray);
-      line-height: 1.7;
+      font-weight: normal;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       background: none;
 
       &:hover {
+        background: var(--highlight);
         color: var(--tertiary);
       }
     }
 
-    & a.top-nav-section {
-      font-family: var(--headerFont);
-      font-weight: $semiBoldWeight;
+    & li.is-folder a {
       color: var(--secondary);
-      margin-bottom: 0.3rem;
+      font-weight: $semiBoldWeight;
+
+      &::before {
+        content: "▸ ";
+      }
     }
+  }
+
+  & .top-nav-dropdown.expanded .top-nav-panel {
+    max-height: 60vh;
+    overflow-y: auto;
+
+    & li.extra {
+      display: block;
+    }
+  }
+
+  & .top-nav-more {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.35rem;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--tertiary);
+    background: transparent;
+    border: 1px dashed var(--gray);
+    border-radius: 6px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--tertiary);
+    }
+  }
+
+  & a.top-nav-all {
+    display: block;
+    margin-top: 0.4rem;
+    padding: 0.4rem 0.6rem 0.2rem;
+    font-size: 0.85rem;
+    color: var(--secondary);
+    border-top: 1px solid var(--lightgray);
+    background: none;
   }
 }
 
-:root[saved-theme="dark"] .top-nav .top-nav-panel {
-  border-color: rgba(0, 240, 255, 0.45);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+:root[saved-theme="dark"] .top-nav {
+  border-bottom-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.12);
+
+  & .top-nav-box {
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+  }
 }
