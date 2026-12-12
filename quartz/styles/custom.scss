@@ -86,6 +86,67 @@
   }
 }
 
+// ===== Светлая тема: мягкий «вечерний неон» на лавандовом фоне =====
+:root[saved-theme="light"] {
+  --glow-teal: 0 0 6px rgba(0, 106, 122, 0.28), 0 0 16px rgba(0, 106, 122, 0.12);
+  --glow-pink: 0 0 6px rgba(163, 19, 142, 0.28), 0 0 16px rgba(163, 19, 142, 0.12);
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 12% 0%, rgba(163, 19, 142, 0.12), transparent 50%),
+      radial-gradient(ellipse at 88% 100%, rgba(0, 160, 180, 0.14), transparent 50%),
+      linear-gradient(rgba(0, 106, 122, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 106, 122, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+  }
+
+  h1 {
+    color: var(--secondary);
+    text-shadow: 0 0 14px rgba(0, 160, 180, 0.28);
+    letter-spacing: 0.02em;
+  }
+
+  h2 {
+    color: var(--secondary);
+  }
+
+  h3,
+  h4 {
+    color: var(--tertiary);
+  }
+
+  a:hover {
+    text-shadow: var(--glow-pink);
+  }
+
+  blockquote {
+    border-left: 3px solid var(--tertiary);
+    box-shadow: -6px 0 14px -8px rgba(163, 19, 142, 0.45);
+  }
+
+  pre {
+    border: 1px solid rgba(0, 106, 122, 0.35);
+    box-shadow: 0 0 12px rgba(0, 106, 122, 0.1);
+  }
+
+  .popover > .popover-inner {
+    border: 1px solid rgba(0, 106, 122, 0.45);
+    box-shadow: var(--glow-teal);
+  }
+
+  .graph > .graph-outer {
+    border: 1px solid rgba(0, 106, 122, 0.35);
+    box-shadow: 0 0 14px rgba(0, 106, 122, 0.12);
+  }
+
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--secondary), var(--tertiary), transparent);
+  }
+}
+
 @keyframes neon-glitch {
   0% {
     text-shadow: 2px 0 var(--neon-magenta), -2px 0 var(--neon-cyan);
@@ -179,7 +240,7 @@ ul.overflow,
   }
 }
 
-// ===== Поиск: шире, выше, с подсказкой и крупным окном =====
+// ===== Поиск: шире, выше, с крупным окном =====
 .sidebar .search {
   max-width: none;
 }
@@ -189,12 +250,6 @@ ul.overflow,
   border: 1px solid var(--secondary);
   border-radius: 6px;
   box-shadow: 0 0 8px color-mix(in srgb, var(--secondary) 35%, transparent);
-
-  & > p::after {
-    content: "  ·  Ctrl K";
-    opacity: 0.55;
-    font-size: 0.8em;
-  }
 }
 
 .sidebar .search > .search-container > .search-space {

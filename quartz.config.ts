@@ -28,16 +28,17 @@ const config: QuartzConfig = {
         code: "JetBrains Mono",
       },
       colors: {
+        // Светлая тема: мягкий «вечерний» лавандовый фон без белого (откат — значения из коммита 8fd57dc)
         lightMode: {
-          light: "#f6f4fc",
-          lightgray: "#dedaf0",
-          gray: "#9a95b8",
+          light: "#e2deee",
+          lightgray: "#cdc7e0",
+          gray: "#8e88ab",
           darkgray: "#3a3560",
-          dark: "#14112b",
-          secondary: "#007c8c",
-          tertiary: "#b5179e",
-          highlight: "rgba(0, 124, 140, 0.12)",
-          textHighlight: "rgba(181, 23, 158, 0.25)",
+          dark: "#1a1732",
+          secondary: "#006a7a",
+          tertiary: "#a3138e",
+          highlight: "rgba(0, 106, 122, 0.14)",
+          textHighlight: "rgba(163, 19, 142, 0.22)",
         },
         darkMode: {
           light: "#0b0b14",
