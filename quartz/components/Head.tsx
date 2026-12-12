@@ -1,10 +1,28 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+
+// Яндекс Метрика. В SPA-режиме Quartz страницы не перезагружаются, поэтому
+// на событие "nav" отправляем хит вручную (первую загрузку считает сам init).
+const metrikaId = 103367752
+const metrikaScript = `
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(${metrikaId}, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+var ymFirstNav = true;
+document.addEventListener("nav", function () {
+  if (ymFirstNav) { ymFirstNav = false; return; }
+  ym(${metrikaId}, "hit", window.location.href);
+});
+`
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -30,6 +48,12 @@ export default (() => {
     // Url of current page
     const socialUrl =
       fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+
+    // Canonical: всегда https, без /index на конце
+    const canonicalPath = simplifySlug(fileData.slug!)
+    const canonicalUrl =
+      `https://${cfg.baseUrl ?? "example.com"}/` +
+      (canonicalPath === "/" ? "" : encodeURI(canonicalPath))
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
@@ -82,6 +106,8 @@ export default (() => {
           </>
         )}
 
+        {cfg.baseUrl && fileData.slug !== "404" && <link rel="canonical" href={canonicalUrl} />}
+
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
@@ -98,6 +124,7 @@ export default (() => {
           }
         })}
 
+        <script spa-preserve dangerouslySetInnerHTML={{ __html: metrikaScript }} />
       </head>
     )
   }
