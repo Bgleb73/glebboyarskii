@@ -2,6 +2,8 @@
   margin-top: 2.5rem;
   hyphens: none;
   -webkit-hyphens: none;
+  // базовый стиль красит все section в цвет фона — убираем, чтобы между карточками было «воздух»
+  background: transparent;
 
   & .feed-title {
     margin: 0 0 1rem;
