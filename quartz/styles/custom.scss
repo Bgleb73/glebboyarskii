@@ -84,6 +84,11 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
   }
+
+  .search > .search-button {
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+  }
 }
 
 @keyframes neon-glitch {
@@ -101,5 +106,37 @@
 @media (prefers-reduced-motion: no-preference) {
   :root[saved-theme="dark"] .page-title a:hover {
     animation: neon-glitch 0.4s steps(2, end) 1;
+  }
+}
+
+// ===== Левое меню: без полосы прокрутки, крупный поиск =====
+.explorer-content,
+.sidebar.left {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// у папок без вложенных папок стрелку не показываем
+li:has(> .folder-outer > ul:empty) > .folder-container > svg {
+  display: none;
+}
+
+.search > .search-button {
+  height: 2.6rem;
+}
+
+@media all and (min-width: 801px) {
+  .search > .search-button::after {
+    content: "Ctrl K";
+    margin-left: auto;
+    font-size: 0.7rem;
+    opacity: 0.6;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    padding: 0 0.3rem;
   }
 }

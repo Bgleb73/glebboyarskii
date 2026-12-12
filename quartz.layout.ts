@@ -11,6 +11,33 @@ export const sharedPageComponents: SharedLayout = {
   footer: ContactFooter(),
 }
 
+// Левое меню: только разделы (папки). Статьи открываются через страницу раздела и поиск.
+// filterFn сериализуется и выполняется в браузере, поэтому не использует внешние переменные.
+const sectionsExplorer = () =>
+  Component.Explorer({
+    title: "Разделы",
+    folderClickBehavior: "link",
+    folderDefaultState: "collapsed",
+    useSavedState: false,
+    filterFn: (node) =>
+      node.isFolder &&
+      node.slugSegment !== "tags" &&
+      node.slugSegment !== "Вложенные-файлы" &&
+      node.displayName !== "Вложенные файлы",
+  })
+
+// Блок «Недавние заметки» под меню (только на десктопе)
+const recentNotes = () =>
+  Component.DesktopOnly(
+    Component.RecentNotes({
+      title: "Недавние заметки",
+      limit: 5,
+      showTags: false,
+      filter: (f) =>
+        f.slug !== "index" && !f.slug?.startsWith("tags/") && !f.slug?.endsWith("/index"),
+    }),
+  )
+
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
@@ -34,7 +61,8 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    sectionsExplorer(),
+    recentNotes(),
   ],
   right: [
     Component.Graph(),
@@ -58,7 +86,8 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    sectionsExplorer(),
+    recentNotes(),
   ],
   right: [],
 }
