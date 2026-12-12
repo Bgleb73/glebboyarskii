@@ -1,0 +1,59 @@
+.about-me {
+  padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--light) 85%, transparent);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--secondary) 18%, transparent);
+  hyphens: none;
+  -webkit-hyphens: none;
+
+  & > h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  & .about-name {
+    margin: 0 0 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  & .about-text {
+    margin: 0 0 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--darkgray);
+  }
+
+  & .about-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+
+    & li {
+      margin: 0;
+      line-height: 1;
+    }
+
+    & a {
+      display: inline-block;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: 6px;
+      transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover {
+        background: var(--highlight);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--secondary) 45%, transparent);
+      }
+    }
+  }
+}
