@@ -2,13 +2,15 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import ContactFooter from "./quartz/components/ContactFooter"
 import TopNav from "./quartz/components/TopNav"
+import ReadingProgress from "./quartz/components/ReadingProgress"
 
 // components shared across all pages
 // Подвал: свой контактный блок (откат — вернуть Component.Footer из коммита a4c43a0)
 // Верхнее меню на всю ширину (откат — убрать TopNav() из header и импорт; предыдущее состояние — коммит f0676f7)
+// Индикатор прогресса чтения (откат — убрать ReadingProgress() из header и импорт; предыдущее состояние — коммит b59771d)
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [TopNav()],
+  header: [TopNav(), ReadingProgress()],
   afterBody: [],
   footer: ContactFooter(),
 }
