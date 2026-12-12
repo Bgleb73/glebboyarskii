@@ -11,38 +11,22 @@ export const sharedPageComponents: SharedLayout = {
   footer: ContactFooter(),
 }
 
-// Левое меню: только разделы (папки). Статьи открываются через страницу раздела и поиск.
-// filterFn сериализуется и выполняется в браузере, поэтому не использует внешние переменные.
-const sectionsExplorer = () =>
+// Левое меню-каталог: дерево разделов и статей всегда слева
+const catalog = () =>
   Component.Explorer({
-    title: "Разделы",
+    title: "Каталог",
     folderClickBehavior: "link",
     folderDefaultState: "collapsed",
-    useSavedState: false,
-    filterFn: (node) =>
-      node.isFolder &&
-      node.slugSegment !== "tags" &&
-      node.slugSegment !== "Вложенные-файлы" &&
-      node.displayName !== "Вложенные файлы",
   })
 
-// Блок «Недавние заметки» под меню (только на десктопе)
-const recentNotes = () =>
-  Component.DesktopOnly(
-    Component.RecentNotes({
-      title: "Недавние заметки",
-      limit: 5,
-      showTags: false,
-      filter: (f) =>
-        f.slug !== "index" && !f.slug?.startsWith("tags/") && !f.slug?.endsWith("/index"),
-    }),
-  )
+// Хлебные крошки: первый пункт «Главная» вместо Home
+const breadcrumbs = () => Component.Breadcrumbs({ rootName: "Главная" })
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
+      component: breadcrumbs(),
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
@@ -61,8 +45,7 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    sectionsExplorer(),
-    recentNotes(),
+    catalog(),
   ],
   right: [
     Component.Graph(),
@@ -73,7 +56,7 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
@@ -86,8 +69,7 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    sectionsExplorer(),
-    recentNotes(),
+    catalog(),
   ],
   right: [],
 }

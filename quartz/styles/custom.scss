@@ -84,11 +84,6 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-magenta), transparent);
   }
-
-  .search > .search-button {
-    border: 1px solid rgba(0, 240, 255, 0.45);
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
-  }
 }
 
 @keyframes neon-glitch {
@@ -109,7 +104,7 @@
   }
 }
 
-// ===== Левое меню: без полосы прокрутки, крупный поиск =====
+// ===== Левое меню: без полосы прокрутки =====
 .explorer-content,
 .sidebar.left {
   scrollbar-width: none;
@@ -120,23 +115,34 @@
   }
 }
 
-// у папок без вложенных папок стрелку не показываем
-li:has(> .folder-outer > ul:empty) > .folder-container > svg {
-  display: none;
+// ===== Поиск: шире, выше, с подсказкой и крупным окном =====
+.sidebar .search {
+  max-width: none;
 }
 
-.search > .search-button {
-  height: 2.6rem;
-}
+.sidebar .search > .search-button {
+  height: 3rem;
+  border: 1px solid var(--secondary);
+  border-radius: 6px;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--secondary) 35%, transparent);
 
-@media all and (min-width: 801px) {
-  .search > .search-button::after {
-    content: "Ctrl K";
-    margin-left: auto;
-    font-size: 0.7rem;
-    opacity: 0.6;
-    border: 1px solid var(--gray);
-    border-radius: 4px;
-    padding: 0 0.3rem;
+  & > p::after {
+    content: "  ·  Ctrl K";
+    opacity: 0.55;
+    font-size: 0.8em;
   }
+}
+
+.sidebar .search > .search-container > .search-space {
+  width: min(85%, 1100px);
+
+  & > input {
+    font-size: 1.35em;
+    padding: 0.8em 1.2em;
+    border: 1px solid var(--secondary);
+  }
+}
+
+:root[saved-theme="dark"] .sidebar .search > .search-container > .search-space > input {
+  box-shadow: var(--glow-cyan);
 }
