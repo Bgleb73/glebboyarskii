@@ -3,15 +3,22 @@ import * as Component from "./quartz/components"
 import ContactFooter from "./quartz/components/ContactFooter"
 import TopNav from "./quartz/components/TopNav"
 import ReadingProgress from "./quartz/components/ReadingProgress"
+import ArticleFeed from "./quartz/components/ArticleFeed"
 
 // components shared across all pages
 // Подвал: свой контактный блок (откат — вернуть Component.Footer из коммита a4c43a0)
 // Верхнее меню на всю ширину (откат — убрать TopNav() из header и импорт; предыдущее состояние — коммит f0676f7)
 // Индикатор прогресса чтения (откат — убрать ReadingProgress() из header и импорт; предыдущее состояние — коммит b59771d)
+// Лента карточек на главной (откат — убрать ArticleFeed из afterBody и импорт; предыдущее состояние — коммит 351d614)
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [TopNav(), ReadingProgress()],
-  afterBody: [],
+  afterBody: [
+    Component.ConditionalRender({
+      component: ArticleFeed(),
+      condition: (page) => page.fileData.slug === "index",
+    }),
+  ],
   footer: ContactFooter(),
 }
 
