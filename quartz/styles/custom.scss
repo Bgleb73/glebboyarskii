@@ -106,12 +106,76 @@
 
 // ===== Левое меню: без полосы прокрутки =====
 .explorer-content,
+.explorer-ul,
+ul.overflow,
 .sidebar.left {
   scrollbar-width: none;
   -ms-overflow-style: none;
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+// ===== Каталог: статьи как отдельные пункты, длинные названия целиком =====
+.sidebar .explorer-content {
+  hyphens: none;
+  -webkit-hyphens: none;
+
+  & .folder-container {
+    padding: 0.3rem 0;
+  }
+
+  // ссылка на статью (у папок класс folder-title)
+  & ul li > a:not(.folder-title) {
+    display: block;
+    position: relative;
+    padding: 0.45rem 0.4rem 0.45rem 1.15rem;
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+    border-bottom: 1px solid color-mix(in srgb, var(--lightgray) 75%, transparent);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0.35rem;
+      top: 0.85rem;
+      width: 5px;
+      height: 5px;
+      background: var(--gray);
+      transform: rotate(45deg);
+      transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    &:hover {
+      opacity: 1;
+      color: var(--dark);
+      background: var(--highlight);
+
+      &::before {
+        background: var(--secondary);
+        box-shadow: 0 0 6px var(--secondary);
+      }
+    }
+
+    &.active {
+      opacity: 1;
+      color: var(--tertiary);
+      background: var(--highlight);
+
+      &::before {
+        background: var(--tertiary);
+        box-shadow: 0 0 6px var(--tertiary);
+      }
+    }
   }
 }
 
