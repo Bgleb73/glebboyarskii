@@ -1,5 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { resolveRelative, simplifySlug } from "../util/path"
+import { FullSlug, resolveRelative, simplifySlug } from "../util/path"
 import { trieFromAllFiles } from "../util/ctx"
 import { classNames } from "../util/lang"
 import style from "./styles/topNav.scss"
@@ -40,6 +40,11 @@ export default ((userOpts?: Partial<Options>) => {
     return (
       <nav class={classNames(displayClass, "top-nav")} aria-label="Главное меню">
         <ul class="top-nav-list">
+          <li class="top-nav-item">
+            <a class="top-nav-link" href={resolveRelative(fileData.slug!, "uslugi" as FullSlug)}>
+              Обо мне
+            </a>
+          </li>
           {sections.map((section) => {
             const subfolders = section.children.filter((c) => c.isFolder).sort(byName)
             const notes = section.children.filter((c) => !c.isFolder).sort(byName)

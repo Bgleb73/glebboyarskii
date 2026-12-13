@@ -25,11 +25,13 @@ export const sharedPageComponents: SharedLayout = {
 }
 
 // Левое меню-каталог: дерево разделов и статей всегда слева
+// Страница «Обо мне» (uslugi) в каталоге не показывается: она есть в верхнем меню
 const catalog = () =>
   Component.Explorer({
     title: "Каталог",
     folderClickBehavior: "link",
     folderDefaultState: "collapsed",
+    filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "uslugi",
   })
 
 // Хлебные крошки: первый пункт «Главная» вместо Home
