@@ -1,0 +1,45 @@
+name: strip-signature
+
+on:
+  push:
+    branches: [v4]
+    paths: [".github/workflows/strip-signature.yaml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v4
+      - name: Strip author signature from notes
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          pat = re.compile(
+              r"\n*[ \t]*-{3,}[ \t]*\n+[ \t]*Боярский Глеб Юрьевич[^\n]*\n[^\n]*Telegram[^\n]*\n+\*\*Обо мне:\*\*[^\n]*\n[^\n]*\n*(?:[ \t]*-{3,}[ \t]*\n*)?"
+          )
+          skip = {"uslugi.md", "index.md"}
+          changed = 0
+          for p in pathlib.Path("content").rglob("*.md"):
+              if p.name in skip:
+                  continue
+              t = p.read_text(encoding="utf-8")
+              n = pat.sub("\n", t)
+              if n != t:
+                  p.write_text(n.rstrip() + "\n", encoding="utf-8")
+                  changed += 1
+          print("changed files:", changed)
+          PY
+      - name: Commit cleanup and remove this workflow
+        run: |
+          git rm -f .github/workflows/strip-signature.yaml
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A content
+          git commit -m "Cleanup: removed author signature from notes"
+          git push origin v4
