@@ -178,6 +178,26 @@ ul.overflow,
   }
 }
 
+// ===== Каталог без верхнего уровня: заголовок «Каталог» скрыт, разделы видны сразу =====
+// Откат: удалить этот блок (предыдущее состояние — коммит 84b99e0).
+.explorer button.desktop-explorer {
+  display: none !important;
+}
+
+@media all and (min-width: 801px) {
+  .explorer.collapsed {
+    flex: 0 1 auto !important;
+  }
+
+  .explorer.collapsed > .explorer-content {
+    display: block !important;
+  }
+
+  .sidebar .explorer-content {
+    margin-top: 0;
+  }
+}
+
 // ===== Каталог: статьи как отдельные пункты, длинные названия целиком =====
 .sidebar .explorer-content {
   hyphens: none;
