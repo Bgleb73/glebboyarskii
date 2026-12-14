@@ -5,6 +5,7 @@ import TopNav from "./quartz/components/TopNav"
 import ReadingProgress from "./quartz/components/ReadingProgress"
 import ArticleFeed from "./quartz/components/ArticleFeed"
 import AboutMe from "./quartz/components/AboutMe"
+import QuoteOfDay from "./quartz/components/QuoteOfDay"
 
 // components shared across all pages
 // Подвал: свой контактный блок (откат — вернуть Component.Footer из коммита a4c43a0)
@@ -12,6 +13,7 @@ import AboutMe from "./quartz/components/AboutMe"
 // Индикатор прогресса чтения (откат — убрать ReadingProgress() из header и импорт; предыдущее состояние — коммит b59771d)
 // Лента карточек на главной (откат — убрать ArticleFeed из afterBody и импорт; предыдущее состояние — коммит 351d614)
 // Блок «Обо мне» на главной справа (откат — убрать AboutMe из right и импорт; предыдущее состояние — коммит 0ca6f4e)
+// Цитата дня на главной под «Обо мне» (откат — убрать QuoteOfDay из right и импорт; предыдущее состояние — коммит baee5f5)
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [TopNav(), ReadingProgress()],
@@ -66,6 +68,10 @@ export const defaultContentPageLayout: PageLayout = {
   right: [
     Component.ConditionalRender({
       component: AboutMe(),
+      condition: (page) => page.fileData.slug === "index",
+    }),
+    Component.ConditionalRender({
+      component: QuoteOfDay(),
       condition: (page) => page.fileData.slug === "index",
     }),
     Component.DesktopOnly(Component.TableOfContents()),
